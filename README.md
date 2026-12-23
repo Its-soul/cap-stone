@@ -52,7 +52,7 @@ Requires **Python 3.11+**. The core engine requires only `PyYAML` and `cryptogra
 ### 1. Clone and install
 
 ```sh
-git clone https://github.com/Its-soul/cap-stone.git
+git clone https://github.com/SachinManral/cap-stone.git
 cd cap-stone
 python -m venv .venv
 ```
@@ -157,5 +157,7 @@ For opt-in live model runs (for example via Groq), copy `.env.example` to `.env`
 - [Methodology](docs/METHODOLOGY.md)
 - [Models & Baselines](docs/MODELS.md)
 - [Reproducibility Guide](docs/REPRODUCIBILITY.md)
+- [Evidence-Based Project Execution Guide](docs/PROJECT_EXECUTION_GUIDE.md)
+- [Extracted Table Data & Evidence Boundaries](docs/EXTRACTED_TABLE_DATA.md)
 
 **Package:** `certificate-recovery` (`0.1.0`) — see [pyproject.toml](pyproject.toml) for dependencies (`PyYAML`, `cryptography`, Python `>=3.11`). **Author:** Vaibhav Yadav. No separate repository license file is currently included.
