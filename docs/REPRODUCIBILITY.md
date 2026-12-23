@@ -68,3 +68,20 @@ python scripts/validate_notebooks.py
   ```sh
   CERT_RECOVERY_V2_RUN=_private/runs/candidate_v2_<id> pytest tests/integration/test_v2_checkpoint.py -q
   ```
+
+## 6. Frozen Phase 5/6 benchmark: safe execution gate
+
+The Phase 5 manifest and Phase 6 runner are separate from the historical 150-presentation ablation, the Candidate V2 dependency classifier, and the manuscript-reported 36-claim live comparison.
+
+Before any Phase 6 run:
+
+1. Verify the frozen manifest and every referenced SHA-256 digest.
+2. Confirm the branch/commit, dataset hashes, decision-spec hash, protocol hash, model revision, and output directory are recorded in the run manifest.
+3. Use a fresh output directory for a new attempt. Use `--resume` only for a partial live attempt whose raw logs and attempt manifest are intact.
+4. Do not run the held-out test split during Phase 5, training, threshold selection, data preparation, or ordinary smoke tests.
+5. Keep raw per-case JSONL predictions, API usage, errors, retries, and update comparisons. Never backfill missing rows from aggregate values.
+6. Run the offline audit/table-rebuild path against the saved raw outputs before publishing metrics. Publish partial coverage as partial; do not treat unreturned or quota-blocked cases as correct or incorrect predictions.
+
+The default repository `results/` path is ignored and intended for local outputs. Do not commit private checkpoints, API keys, personal data, or large run logs. For a public reproducibility package, publish only reviewed synthetic inputs, sanitized per-case artifacts, hashes, environment metadata, and the audit summary that can safely be shared.
+
+The 7-page research manuscript's frozen test and live results remain historical manuscript claims unless a run-level provenance mapping proves they are from the same code, data, and protocol version as the current Phase 6 plan.
