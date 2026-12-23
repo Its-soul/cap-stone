@@ -21,7 +21,9 @@ or writes to project data directories:
 
 These are software/data-generation checks, not evidence of trained-model accuracy.
 No committed raw research dataset, trained checkpoint, or completed model-result
-bundle is present in the repository.
+bundle for the optional dependency-classifier study is present in the public repository.
+This statement does not describe the separate adjudication benchmark or private historical
+runs; inspect their own manifests and evidence status independently.
 
 ## What the project measures
 
