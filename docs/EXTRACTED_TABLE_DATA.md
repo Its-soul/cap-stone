@@ -100,6 +100,17 @@ The exact row-level source is [workflow_policy_results.example.csv](../data/exam
 | Cascade update | Proposed | 3 / 3 | 1.00 | 17 | Full safe recovery with less configured work |
 | Untrusted source | Proposed | 1 / 1 | 0.50 | 1 | Correctly blocks the branch that relies on untrusted input |
 
+## Evidence boundary: adjudication benchmark versus dependency classifier
+
+The repository contains two distinct experimental tracks. Do not merge their status statements:
+
+1. The **synthetic claim-adjudication track** uses the frozen 128-claim manifest (24 development claims and 104 held-out claims), plus 32 update paths. Its Phase 5 manifest is a frozen protocol and explicitly records `test_set_executed_in_phase5: false`. Phase 6 results must be reported only when raw Phase 6 records and a successful audit are present.
+2. The **semantic dependency-classifier track** uses the separate V2/V3 dependency-pair datasets. Generator counts, data audits, and prepared transformations do not establish model accuracy. Candidate V2 historical metrics must retain their original split names and exposure limitations. Candidate V3 remains prepared/not run until its review and authorization requirements are met.
+
+The historical manuscript's 104/104 clean results, 1,040 fault-injection trials, 36-claim live comparison, and 12 paired live updates are manuscript-reported results. They must not be presented as a completed Phase 6 run of the currently frozen protocol without a provenance mapping that identifies the exact code commit, dataset hashes, protocol version, raw records, and run manifest. If this mapping is unavailable, label them `HISTORICAL MANUSCRIPT RESULT — NOT REPRODUCED UNDER CURRENT PHASE 6 PROTOCOL`.
+
+The public repository may intentionally omit private run bundles. Record that limitation explicitly; do not reconstruct or fabricate raw predictions, checkpoints, live calls, confidence intervals, or per-case outcomes from aggregate manuscript tables.
+
 ## Tables that must remain `NOT RUN` for now
 
 Do not populate these until a model is actually run against reviewed data:
